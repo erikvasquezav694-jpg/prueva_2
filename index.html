@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Haz tu primer currículum</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Haz tu primer currículum</h1>
+
+    <form id="cvForm">
+
+        <div class="grid-2">
+            <input type="text" id="nombre" placeholder="Nombre" required>
+            <input type="text" id="apellido" placeholder="Apellido" required>
+        </div>
+
+        <input type="text" id="direccion" placeholder="Dirección">
+        
+        <div class="grid-2">
+            <select id="pais">
+                <option value="+502">Guatemala (+502)</option>
+                <option value="+52">México (+52)</option>
+                <option value="+1">Estados Unidos (+1)</option>
+                <option value="+34">España (+34)</option>
+                <option value="+57">Colombia (+57)</option>
+            </select>
+
+            <input type="text" id="telefono" placeholder="Teléfono">
+        </div>
+
+        <input type="email" id="email" placeholder="Correo electrónico">
+
+        <textarea id="perfil" placeholder="Perfil Profesional"></textarea>
+
+        <h3>Experiencia Laboral</h3>
+        <div id="experiencias"></div>
+        <button type="button" onclick="agregarExperiencia()">Agregar experiencia</button>
+
+        <h3>Formación Académica</h3>
+        <textarea id="formacion"></textarea>
+
+        <h3>Habilidades Técnicas</h3>
+        <textarea id="tecnicas"></textarea>
+
+        <h3>Habilidades Blandas</h3>
+        <textarea id="blandas"></textarea>
+
+        <h3>Idiomas</h3>
+        <textarea id="idiomas"></textarea>
+
+        <h3>Foto</h3>
+        <input type="file" id="foto" accept="image/*">
+
+        <h3>Personalización</h3>
+        <div class="grid-2">
+            <select id="fuente">
+                <option>Arial</option>
+                <option>Calibri</option>
+                <option>Roboto</option>
+                <option>Open Sans</option>
+                <option>Lato</option>
+                <option>Montserrat</option>
+                <option>Georgia</option>
+                <option>Garamond</option>
+                <option>Times New Roman</option>
+                <option>Helvetica</option>
+                <option>Verdana</option>
+            </select>
+
+            <input type="number" id="tamano" value="12" min="10" max="24">
+        </div>
+
+        <button type="button" onclick="generarCV()">Descargar PDF</button>
+
+    </form>
+</div>
+
+<div id="cvPreview" class="cv">
+    <div class="cv-left">
+        <h2 id="cvNombre"></h2>
+        <p id="cvDireccion"></p>
+        <p id="cvTelefono"></p>
+        <p id="cvEmail"></p>
+
+        <h3>Perfil Profesional</h3>
+        <p id="cvPerfil"></p>
+
+        <h3>Experiencia Laboral</h3>
+        <div id="cvExperiencia"></div>
+
+        <h3>Formación Académica</h3>
+        <p id="cvFormacion"></p>
+
+        <h3>Habilidades Técnicas</h3>
+        <p id="cvTecnicas"></p>
+
+        <h3>Habilidades Blandas</h3>
+        <p id="cvBlandas"></p>
+
+        <h3>Idiomas</h3>
+        <p id="cvIdiomas"></p>
+    </div>
+
+    <div class="cv-right">
+        <img id="cvFoto">
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
